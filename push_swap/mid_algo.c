@@ -6,7 +6,7 @@
 /*   By: habretag <habretag@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 10:06:32 by habretag          #+#    #+#             */
-/*   Updated: 2026/11/12 15:57:01 by habretag         ###   ########lyon.fr   */
+/*   Updated: 2026/11/18 17:54:11 by habretag         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,10 +37,10 @@ static void	distribute_buckets(t_stack *a, t_stack *b, t_result *res)
 
 t_result	*medium_algo(t_stack *a)
 {
-	t_stack	*rank_a;
-	t_stack	*b;
+	t_stack		*rank_a;
+	t_stack		*b;
 	t_result	*res;
-	int		*normalized;
+	int			*normalized;
 
 	normalized = normalize_stack(a);
 	if (!normalized)
