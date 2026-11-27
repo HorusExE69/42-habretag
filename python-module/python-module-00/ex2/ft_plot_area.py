@@ -1,4 +1,4 @@
-def ft_plot_area():
-	length = input("Enter length: ")
-	width = input("Enter width: ")
-	plot_area = input("Plot area: ")
+def ft_plot_area() -> None:
+    length = int(input("Enter length: "))
+    width = int(input("Enter width: "))
+    print(f"Plot area: {length * width}")

@@ -18,3 +18,6 @@ env/
 
 # Secrets (garder .env.example)
 .env
+
+# Fichier d aide fourni par le sujet (non rendu)
+main.py
