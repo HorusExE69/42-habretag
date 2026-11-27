@@ -125,3 +125,31 @@ char	*get_next_line(int fd)
 	stash = rest;
 	return (line);
 }
+
+/*
+** Test : mettre bible.txt dans ce dossier, décommenter le main, puis :
+** cc -Wall -Wextra -Werror -D BUFFER_SIZE=42 get_next_line.c
+**    get_next_line_utils.c -o gnl      (sur une seule ligne)
+** ./gnl > out.txt && diff bible.txt out.txt
+** (aucune sortie de diff = toutes les lignes sont identiques)
+**
+** #include <stdio.h>
+** #include <fcntl.h>
+**
+** int	main(void)
+** {
+** 	int		fd;
+** 	char	*line;
+**
+** 	fd = open("bible.txt", O_RDONLY);
+** 	line = get_next_line(fd);
+** 	while (line)
+** 	{
+** 		printf("%s", line);
+** 		free(line);
+** 		line = get_next_line(fd);
+** 	}
+** 	close(fd);
+** 	return (0);
+** }
+*/
