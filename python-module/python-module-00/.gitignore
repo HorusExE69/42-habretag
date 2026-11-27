@@ -1,0 +1,20 @@
+# IDE / editeurs
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Cache Python
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.pytest_cache/
+
+# Environnements virtuels
+venv/
+.venv/
+env/
+*_env/
+
+# Secrets (garder .env.example)
+.env
