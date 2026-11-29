@@ -1,20 +1,21 @@
-# IDE / editeurs
-.vscode/
-.idea/
-*.swp
-.DS_Store
 
-# Cache Python
+# Python virtual environments
+venv/
+env/
+.venv/
+.env
+matrix_env/
+
+# Python cache
 __pycache__/
 *.py[cod]
+
+# IDE
+.vscode/
+.idea/
+
+# Generated output
+matrix_analysis.png
+
+# Type checker cache
 .mypy_cache/
-.pytest_cache/
-
-# Environnements virtuels
-venv/
-.venv/
-env/
-*_env/
-
-# Secrets (garder .env.example)
-.env
