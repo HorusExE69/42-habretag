@@ -72,7 +72,7 @@ static int	tag_print(t_fmt *fmt, va_list *args)
 		return (print_unsigned(fmt, va_arg(*args, unsigned int)));
 	else if (fmt->conv == '%')
 		return (write(1, "%", 1));
-	return (0);
+	return (write(1, "%", 1) + write(1, &fmt->conv, 1));
 }
 
 int	ft_printf(const char *str, ...)
@@ -82,22 +82,19 @@ int	ft_printf(const char *str, ...)
 	int		i;
 	int		tot;
 
-	if (!str)
+	if (!str || write(1, "", 0) < 0)
 		return (-1);
 	va_start(args, str);
-	i = 0;
+	i = -1;
 	tot = 0;
-	while (str[i])
+	while (tot >= 0 && str[++i])
 	{
-		if (str[i] == '%')
-		{
-			if (!parse_format(str, &i, &fmt))
-				break ;
-			tot += tag_print(&fmt, &args);
-		}
-		else
+		if (str[i] != '%')
 			tot += write(1, &str[i], 1);
-		i++;
+		else if (parse_format(str, &i, &fmt))
+			tot += tag_print(&fmt, &args);
+		else
+			tot = -1;
 	}
 	va_end(args);
 	return (tot);
