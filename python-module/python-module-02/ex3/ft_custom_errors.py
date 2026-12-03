@@ -1,38 +1,51 @@
 class GardenError(Exception):
-    def __init__(self, message):
-        super().__init__(f"Caught GardenError: {message}")
+    def __init__(self, message: str = "Unknown garden error") -> None:
+        super().__init__(message)
 
 
-class PlantError(Exception):
-    def __init__(self, message):
-        super().__init__(f"Caught PlantError: {message}")
+class PlantError(GardenError):
+    def __init__(self, message: str = "Unknown plant error") -> None:
+        super().__init__(message)
 
 
-class WaterError(Exception):
-    def __init__(self, message):
-        super().__init__(f"Caught WaterError: {message}")
+class WaterError(GardenError):
+    def __init__(self, message: str = "Unknown water error") -> None:
+        super().__init__(message)
+
+
+def check_plant(wilting: bool) -> None:
+    if wilting:
+        raise PlantError("The tomato plant is wilting!")
+
+
+def check_water(liters: int) -> None:
+    if liters < 10:
+        raise WaterError("Not enough water in the tank!")
+
+
+def test_custom_errors() -> None:
+    print("=== Custom Garden Errors Demo ===")
+    print("\nTesting PlantError...")
+    try:
+        check_plant(True)
+    except PlantError as error:
+        print(f"Caught PlantError: {error}")
+    print("\nTesting WaterError...")
+    try:
+        check_water(3)
+    except WaterError as error:
+        print(f"Caught WaterError: {error}")
+    print("\nTesting catching all garden errors...")
+    try:
+        check_plant(True)
+    except GardenError as error:
+        print(f"Caught GardenError: {error}")
+    try:
+        check_water(3)
+    except GardenError as error:
+        print(f"Caught GardenError: {error}")
+    print("\nAll custom error types work correctly!")
 
 
 if __name__ == "__main__":
-    print("=== Custom Garden Errors Demo ===\n")
-    print("Testing PlantError...")
-    try:
-        raise PlantError("The tomato plant is wilting!")
-    except PlantError as e:
-        print(e)
-    print("\nTesting WaterError...")
-    try:
-        raise WaterError("Not enough water in the tank!")
-    except WaterError as e:
-        print(e)
-    print("\nTesting catching all garden errors...")
-    try:
-        raise GardenError("The tomato plant is wilting!")
-    except GardenError as e:
-        print(e)
-    try:
-        raise GardenError("Not enough water in the tank!")
-    except GardenError as e:
-        print(e)
-    print("\nAll custom error types work correctly!")
-
+    test_custom_errors()
