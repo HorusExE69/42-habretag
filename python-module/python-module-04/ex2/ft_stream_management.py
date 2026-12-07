@@ -1,57 +1,84 @@
 import sys
-import typing
+from typing import IO
+
+
+def show(content: str) -> None:
+    print("---")
+    if content and not content.endswith("\n"):
+        content += "\n"
+    print(content, end="")
+    print("---")
+
+
+def error(message: str) -> None:
+    sys.stdout.flush()
+    sys.stderr.write(f"[STDERR] {message}\n")
+
+
+def read_file(name: str) -> str | None:
+    try:
+        fd: IO[str] = open(name, "r", encoding="utf-8")
+    except OSError as err:
+        error(f"Error opening file '{name}': {err}")
+        return None
+    try:
+        return fd.read()
+    except (OSError, UnicodeDecodeError) as err:
+        error(f"Error reading file '{name}': {err}")
+        return None
+    finally:
+        fd.close()
+
+
+def transform(content: str) -> str:
+    result = ""
+    for line in content.splitlines():
+        result += line + "#\n"
+    return result
+
+
+def save_file(name: str, content: str) -> None:
+    print(f"Saving data to '{name}'")
+    try:
+        fd: IO[str] = open(name, "w", encoding="utf-8")
+    except OSError as err:
+        error(f"Error opening file '{name}': {err}")
+        print("Data not saved.")
+        return
+    try:
+        fd.write(content)
+    except OSError as err:
+        error(f"Error writing file '{name}': {err}")
+        print("Data not saved.")
+        return
+    finally:
+        fd.close()
+    print(f"Data saved in file '{name}'.")
+
+
+def main() -> None:
+    if len(sys.argv) != 2:
+        print("Usage: ft_stream_management.py <file>")
+        return
+    name = sys.argv[1]
+    print("=== Cyber Archives Recovery & Preservation ===")
+    print(f"Accessing file '{name}'")
+    content = read_file(name)
+    if content is None:
+        return
+    show(content)
+    print(f"File '{name}' closed.")
+    print("Transform data:")
+    new_content = transform(content)
+    show(new_content)
+    sys.stdout.write("Enter new file name (or empty): ")
+    sys.stdout.flush()
+    new_name = sys.stdin.readline().strip()
+    if new_name:
+        save_file(new_name, new_content)
+    else:
+        print("Not saving data.")
+
 
 if __name__ == "__main__":
-    try:
-        file_name = sys.argv[1]
-    except IndexError:
-        print("Usage: python3 ft_ancient_text.py <file>")
-        sys.exit(1)
-
-    print("=== Cyber Archives Recovery ===")
-    print(f"Accessing file '{file_name}'")
-    try:
-        with open(file_name, "r", encoding="utf-8") as fd:
-            print("---\n")
-            content = fd.read()
-            print(content)
-            print("\n---")
-        print(f"File '{file_name}' closed.")
-        print("")
-        print("Transform data:")
-        content = content.replace("\n", "#\n")
-        content += "#"
-        print("---\n")
-        print(content)
-        print("\n---")
-        print("Enter new file name (or empty): ", end="", flush=True)
-        n_file = sys.stdin.readline().strip()
-        if n_file:
-            print(f"Saving data to '{n_file}'")
-            try:
-                with open(n_file, "w", encoding="utf-8") as n_fd:
-                    n_fd.write(content)
-                print(f"Data saved in file '{n_file}'")
-            except PermissionError:
-                print(
-                    f"[STDERR] Error opening file '{n_file}': [Errno 13] Permission denied: '{n_file}'", file=sys.stderr)
-                print("Data not saved")
-                sys.exit(1)
-            except FileNotFoundError:
-                print(
-                    f"[STDERR] Error opening file '{n_file}': [Errno 2] No such file or directory: '{n_file}'", file=sys.stderr
-                )
-            except IsADirectoryError:
-                print(
-                    f"[STDERR] Error opening file '{n_file}': [Errno 21] Is a directory: '{n_file}'", file=sys.stderr
-                )
-        else:
-            print("No saving data")
-    except PermissionError:
-        print(
-            f"[STDERR] Error opening file '{file_name}': [Errno 13] Permission denied: '{file_name}'", file=sys.stderr)
-        sys.exit(1)
-    except FileNotFoundError:
-        print(
-            f"[STDERR] Error opening file '{file_name}': [Errno 2] No such file or directory: '{file_name}'", file=sys.stderr)
-        sys.exit(1)
+    main()

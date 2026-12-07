@@ -1,58 +1,45 @@
 import math
 
 
-class InvalidParam(Exception):
-    def __init__(self, lst_message):
-        str_message = ""
-        for i in range(0, len(lst_message)):
-            if i != len(lst_message) - 1:
-                str_message += f"{lst_message[i]}\n"
-            else:
-                str_message += f"{lst_message[i]}"
-        super().__init__(str_message)
-
-
-def get_player_pos():
-    err = []
+def get_player_pos() -> tuple[float, float, float]:
     while True:
-        try:
-            input_str = input(
-                "Enter new coordinates as floats in format 'x,y,z': ")
-            if input_str.count(",") == 2 :
-                input_str = input_str.replace(" ", "")
-                (x,y,z) = input_str.split(",")
-            elif input_str.count(",") < 2 :
-                raise Exception("Not enough arguments")
-            else :
-                raise Exception("Too much arguments")
-            if not x.isdigit():
-                err.append(f"Error on parameter '{x}': could not convert string to float: '{x}'")
-            if not y.isdigit():
-                err.append(f"Error on parameter '{y}': could not convert string to float: '{y}'")
-            if not z.isdigit():
-                err.append(f"Error on parameter '{z}': could not convert string to float: '{z}'")
-            if err:
-                raise InvalidParam(err)
-        except InvalidParam as e:
-            print(e)
-        except Exception as e:
-            print(e)
+        line = input("Enter new coordinates as floats in format 'x,y,z': ")
+        parts = line.split(",")
+        if line.count(",") != 2:
+            print("Invalid syntax")
+            continue
+        coords: list[float] = []
+        for part in parts:
+            try:
+                coords.append(float(part))
+            except ValueError as error:
+                print(f"Error on parameter '{part.strip()}': {error}")
+                break
         else:
-            break
-    return (float(x), float(y), float(z))
+            return (coords[0], coords[1], coords[2])
+
+
+def distance(a: tuple[float, float, float],
+             b: tuple[float, float, float]) -> float:
+    return round(math.sqrt((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2
+                           + (b[2] - a[2]) ** 2), 4)
+
+
+def main() -> None:
+    print("=== Game Coordinate System ===\n")
+    print("Get a first set of coordinates")
+    pos = get_player_pos()
+    print(f"Got a first tuple: {pos}")
+    print(f"It includes: X={pos[0]}, Y={pos[1]}, Z={pos[2]}")
+    print(f"Distance to center: {distance((0.0, 0.0, 0.0), pos)}\n")
+    print("Get a second set of coordinates")
+    pos2 = get_player_pos()
+    print(f"Distance between the 2 sets of coordinates: "
+          f"{distance(pos, pos2)}")
 
 
 if __name__ == "__main__":
-    print("=== Game Coordinate System ===\n")
-    print("Get a first set of coordinates")
-    player_pos = get_player_pos()
-    print("Got a first tuple: ", player_pos)
-    print(
-        f"It includes: X={player_pos[0]}, Y={player_pos[1]}, Z={player_pos[2]}")
-    print("Distance to center:", math.sqrt(
-        player_pos[0]**2 + player_pos[1]**2 + player_pos[2]**2))
-    print("")
-    print("Get a second set of coordinates")
-    player_pos2 = get_player_pos()
-    print("Distance between the 2 sets of coordinates:", math.sqrt(
-        (player_pos2[0] - player_pos[0])**2 + (player_pos2[1] - player_pos[1])**2 + (player_pos2[2] - player_pos[2])**2))
+    try:
+        main()
+    except (EOFError, KeyboardInterrupt):
+        print("\nNo more input, bye!")
